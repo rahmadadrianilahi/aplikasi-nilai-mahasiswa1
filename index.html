@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aplikasi Nilai Mahasiswa</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f5f5f5;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .header {
+            background: #4a5568;
+            color: white;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+
+        .header h1 {
+            font-size: 1.8em;
+            margin-bottom: 5px;
+        }
+
+        .header p {
+            font-size: 0.9em;
+            opacity: 0.9;
+        }
+
+        .card {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            margin-bottom: 20px;
+        }
+
+        .card h2 {
+            font-size: 1.3em;
+            margin-bottom: 15px;
+            color: #2d3748;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+
+        .form-group label {
+            display: block;
+            font-weight: 500;
+            margin-bottom: 5px;
+            color: #4a5568;
+            font-size: 0.9em;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #cbd5e0;
+            border-radius: 4px;
+            font-size: 0.95em;
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: #4a5568;
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 10px;
+        }
+
+        .btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 4px;
+            font-size: 0.95em;
+            cursor: pointer;
+            font-weight: 500;
+        }
+
+        .btn-primary {
+            background: #4a5568;
+            color: white;
+            flex: 1;
+        }
+
+        .btn-primary:hover {
+            background: #2d3748;
+        }
+
+        .btn-secondary {
+            background: #e2e8f0;
+            color: #4a5568;
+        }
+
+        .btn-secondary:hover {
+            background: #cbd5e0;
+        }
+
+        .alert {
+            padding: 12px;
+            border-radius: 4px;
+            margin-bottom: 15px;
+            display: none;
+            font-size: 0.9em;
+        }
+
+        .alert-success {
+            background: #c6f6d5;
+            color: #22543d;
+            border: 1px solid #9ae6b4;
+        }
+
+        .alert-error {
+            background: #fed7d7;
+            color: #742a2a;
+            border: 1px solid #fc8181;
+        }
+
+        .search-box {
+            margin-bottom: 15px;
+        }
+
+        .search-box input {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #cbd5e0;
+            border-radius: 4px;
+            font-size: 0.95em;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.9em;
+        }
+
+        thead {
+            background: #edf2f7;
+        }
+
+        th {
+            padding: 12px;
+            text-align: left;
+            font-weight: 600;
+            color: #2d3748;
+            border-bottom: 2px solid #cbd5e0;
+        }
+
+        td {
+            padding: 12px;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        tbody tr:hover {
+            background: #f7fafc;
+        }
+
+        .grade-badge {
+            display: inline-block;
+            padding: 4px 10px;
+            border-radius: 12px;
+            font-weight: 600;
+            font-size: 0.85em;
+        }
+
+        .grade-A { background: #c6f6d5; color: #22543d; }
+        .grade-B { background: #bee3f8; color: #2c5282; }
+        .grade-C { background: #feebc8; color: #7c2d12; }
+        .grade-D { background: #fed7d7; color: #742a2a; }
+        .grade-E { background: #fed7d7; color: #742a2a; }
+
+        .btn-small {
+            padding: 5px 10px;
+            font-size: 0.8em;
+            border: none;
+            border-radius: 3px;
+            cursor: pointer;
+            margin-right: 5px;
+        }
+
+        .btn-edit {
+            background: #ecc94b;
+            color: #744210;
+        }
+
+        .btn-edit:hover {
+            background: #d69e2e;
+        }
+
+        .btn-delete {
+            background: #fc8181;
+            color: #742a2a;
+        }
+
+        .btn-delete:hover {
+            background: #f56565;
+        }
+
+        .loading, .empty-state {
+            text-align: center;
+            padding: 40px;
+            color: #718096;
+        }
+
+        @media (max-width: 768px) {
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            table {
+                font-size: 0.85em;
+            }
+            
+            th, td {
+                padding: 8px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>📚 Aplikasi Nilai Mahasiswa</h1>
+            <p>Sistem Manajemen Nilai UTS</p>
+        </div>
+
+        <div id="alertBox" class="alert"></div>
+
+        <div class="card">
+            <h2>Input Data Nilai</h2>
+            <form id="mahasiswaForm">
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="nim">NIM</label>
+                        <input type="text" id="nim" required placeholder="Masukkan NIM">
+                    </div>
+                    <div class="form-group">
+                        <label for="nama">Nama Mahasiswa</label>
+                        <input type="text" id="nama" required placeholder="Masukkan nama">
+                    </div>
+                    <div class="form-group">
+                        <label for="mataKuliah">Mata Kuliah</label>
+                        <input type="text" id="mataKuliah" required placeholder="Masukkan mata kuliah">
+                    </div>
+                    <div class="form-group">
+                        <label for="nilai">Nilai (0-100)</label>
+                        <input type="number" id="nilai" required min="0" max="100" placeholder="Masukkan nilai">
+                    </div>
+                </div>
+                <div class="btn-group">
+                    <button type="submit" class="btn btn-primary">Tambah Data</button>
+                    <button type="button" class="btn btn-secondary" onclick="resetForm()">Reset</button>
+                </div>
+            </form>
+        </div>
+
+        <div class="card">
+            <h2>Daftar Nilai Mahasiswa</h2>
+            <div class="search-box">
+                <input type="text" id="searchInput" placeholder="Cari berdasarkan NIM, Nama, atau Mata Kuliah...">
+            </div>
+            <table>
+                <thead>
+                    <tr>
+                        <th>No</th>
+                        <th>NIM</th>
+                        <th>Nama</th>
+                        <th>Mata Kuliah</th>
+                        <th>Nilai</th>
+                        <th>Grade</th>
+                        <th>Aksi</th>
+                    </tr>
+                </thead>
+                <tbody id="tableBody">
+                    <tr>
+                        <td colspan="7" class="loading">Memuat data...</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <script type="module">
+        import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js';
+        import { getFirestore, collection, addDoc, getDocs, deleteDoc, doc, updateDoc, query, orderBy, serverTimestamp } from 'https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js';
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyCiNytb8_Os_QxSIjE7eeq5PTyhxRwN8fo",
+            authDomain: "aplikasi-input-nilai-mah-55074.firebaseapp.com",
+            projectId: "aplikasi-input-nilai-mah-55074",
+            storageBucket: "aplikasi-input-nilai-mah-55074.firebasestorage.app",
+            messagingSenderId: "1007170168610",
+            appId: "1:1007170168610:web:56aa6c1a4c7f1141eda77b",
+            measurementId: "G-SKW4F1CNYW"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const db = getFirestore(app);
+
+        let mahasiswaData = [];
+        let editingId = null;
+
+        function getGrade(nilai) {
+            if (nilai >= 85) return 'A';
+            if (nilai >= 70) return 'B';
+            if (nilai >= 60) return 'C';
+            if (nilai >= 50) return 'D';
+            return 'E';
+        }
+
+        function showAlert(message, type) {
+            const alertBox = document.getElementById('alertBox');
+            alertBox.textContent = message;
+            alertBox.className = `alert alert-${type}`;
+            alertBox.style.display = 'block';
+            setTimeout(() => alertBox.style.display = 'none', 3000);
+        }
+
+        async function loadData() {
+            try {
+                const q = query(collection(db, 'mahasiswa'), orderBy('timestamp', 'desc'));
+                const querySnapshot = await getDocs(q);
+                
+                mahasiswaData = [];
+                querySnapshot.forEach((doc) => {
+                    mahasiswaData.push({ id: doc.id, ...doc.data() });
+                });
+                
+                displayData(mahasiswaData);
+            } catch (error) {
+                console.error('Error:', error);
+                showAlert('Gagal memuat data: ' + error.message, 'error');
+            }
+        }
+
+        function displayData(data) {
+            const tableBody = document.getElementById('tableBody');
+            
+            if (data.length === 0) {
+                tableBody.innerHTML = '<tr><td colspan="7" class="empty-state">Belum ada data</td></tr>';
+                return;
+            }
+
+            tableBody.innerHTML = data.map((item, index) => {
+                const nilaiValue = item.Nilai || item.nilai || 0;
+                const mataKuliahValue = item.mata_kuliah || item.mataKuliah || '-';
+                const grade = getGrade(nilaiValue);
+                return `
+                    <tr>
+                        <td>${index + 1}</td>
+                        <td>${item.nim || '-'}</td>
+                        <td>${item.nama || '-'}</td>
+                        <td>${mataKuliahValue}</td>
+                        <td>${nilaiValue}</td>
+                        <td><span class="grade-badge grade-${grade}">${grade}</span></td>
+                        <td>
+                            <button class="btn-small btn-edit" onclick="editData('${item.id}')">Edit</button>
+                            <button class="btn-small btn-delete" onclick="deleteData('${item.id}')">Hapus</button>
+                        </td>
+                    </tr>
+                `;
+            }).join('');
+        }
+
+        window.editData = function(id) {
+            const data = mahasiswaData.find(item => item.id === id);
+            if (data) {
+                document.getElementById('nim').value = data.nim || '';
+                document.getElementById('nama').value = data.nama || '';
+                document.getElementById('mataKuliah').value = data.mata_kuliah || data.mataKuliah || '';
+                document.getElementById('nilai').value = data.Nilai || data.nilai || '';
+                editingId = id;
+                
+                document.querySelector('.btn-primary').textContent = 'Update Data';
+                showAlert('Mode Edit Aktif', 'success');
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+        };
+
+        window.deleteData = async function(id) {
+            if (confirm('Yakin ingin menghapus data ini?')) {
+                try {
+                    await deleteDoc(doc(db, 'mahasiswa', id));
+                    showAlert('Data berhasil dihapus!', 'success');
+                    loadData();
+                } catch (error) {
+                    showAlert('Gagal menghapus data', 'error');
+                }
+            }
+        };
+
+        window.resetForm = function() {
+            document.getElementById('mahasiswaForm').reset();
+            editingId = null;
+            document.querySelector('.btn-primary').textContent = 'Tambah Data';
+        };
+
+        document.getElementById('mahasiswaForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            const data = {
+                nim: document.getElementById('nim').value,
+                nama: document.getElementById('nama').value,
+                mata_kuliah: document.getElementById('mataKuliah').value,
+                Nilai: parseInt(document.getElementById('nilai').value),
+                timestamp: serverTimestamp()
+            };
+
+            try {
+                if (editingId) {
+                    await updateDoc(doc(db, 'mahasiswa', editingId), data);
+                    showAlert('Data berhasil diupdate!', 'success');
+                    editingId = null;
+                    document.querySelector('.btn-primary').textContent = 'Tambah Data';
+                } else {
+                    await addDoc(collection(db, 'mahasiswa'), data);
+                    showAlert('Data berhasil ditambahkan!', 'success');
+                }
+                
+                document.getElementById('mahasiswaForm').reset();
+                loadData();
+            } catch (error) {
+                showAlert('Gagal menyimpan data', 'error');
+            }
+        });
+
+        document.getElementById('searchInput').addEventListener('input', (e) => {
+            const searchTerm = e.target.value.toLowerCase();
+            const filtered = mahasiswaData.filter(item => {
+                const nim = (item.nim || '').toLowerCase();
+                const nama = (item.nama || '').toLowerCase();
+                const mataKuliah = (item.mata_kuliah || item.mataKuliah || '').toLowerCase();
+                return nim.includes(searchTerm) || nama.includes(searchTerm) || mataKuliah.includes(searchTerm);
+            });
+            displayData(filtered);
+        });
+
+        loadData();
+    </script>
+</body>
+</html>
